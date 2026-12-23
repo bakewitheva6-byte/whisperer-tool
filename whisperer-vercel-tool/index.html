@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisperer — Create Your Own Whisper Images</title>
+<meta name="description" content="Create your own whisper images with ready backgrounds, aesthetic photos and phrases. Add text, pick a size, download your whisper.">
+<meta property="og:title" content="Whisperer — Create Your Own Whisper Images">
+<meta property="og:description" content="Create your own whisper images with ready backgrounds, aesthetic photos and phrases.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/css/tool.css">
+</head><body>
+<main>
+<div class="whisper-tool">
+      <div class="tool-head">
+        <p class="tool-title" aria-hidden="true">Whisperer</p>
+        <div class="subtitle">create your own<br /><span class="u">whisper</span> images</div>
+      </div>
+
+      <div class="field-head">
+        <label class="tab" for="textInput">Enter text:</label>
+        <button type="button" id="randomPhraseBtn" aria-label="Random phrase">&#127922; Random phrase</button>
+      </div>
+      <textarea id="textInput" placeholder="blah blah blah" autocomplete="off"></textarea>
+      <div class="phrase-chips" id="phraseChips" role="group" aria-label="Phrase categories">
+        <button type="button" class="phrase-chip active" data-phrase-cat="all">All</button>
+        <button type="button" class="phrase-chip" data-phrase-cat="funny">Funny</button>
+        <button type="button" class="phrase-chip" data-phrase-cat="relatable">Relatable</button>
+        <button type="button" class="phrase-chip" data-phrase-cat="sad">Sad</button>
+        <button type="button" class="phrase-chip" data-phrase-cat="love">Love</button>
+        <button type="button" class="phrase-chip" data-phrase-cat="school">School</button>
+      </div>
+
+      <div class="gap"></div>
+
+      <div class="field-head">
+        <span class="tab" id="selectLabel">Select image:</span>
+        <button type="button" id="changeBtn">Change image</button>
+      </div>
+
+      <button type="button" class="dropzone" id="dropzone" aria-labelledby="selectLabel">
+        <span class="inner">
+          <span>click or drag to upload</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 16V5m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+      <input type="file" id="fileInput" accept="image/*" hidden />
+
+      <div class="field-head bg-head">
+        <span class="tab small" id="bgLabel">or pick a ready one:</span>
+        <button type="button" class="ready-toggle" id="readyToggle" aria-expanded="true" aria-controls="readyCollapse">&#9650; Hide images</button>
+      </div>
+      <div id="readyCollapse">
+      <div class="ready-box" id="readyBox">
+        <div class="ready-tabs" role="tablist" aria-label="Ready images">
+          <button type="button" class="ready-tab active" id="tabBackgrounds" role="tab" aria-selected="true">Backgrounds</button>
+          <button type="button" class="ready-tab" id="tabWhisper" role="tab" aria-selected="false">&#10024; Whisper</button>
+        </div>
+        <div id="bgPanel">
+          <input type="search" class="ready-search" id="bgSearch" placeholder="Search backgrounds&hellip; (sunset, galaxy, hearts)" aria-label="Search ready backgrounds" autocomplete="off" />
+          <div class="ready-status" id="bgStatus" role="status" aria-live="polite" hidden></div>
+          <div class="bg-grid" id="bgGrid" role="group" aria-label="Ready backgrounds"></div>
+          <button type="button" class="show-more" id="bgMore">Show more</button>
+        </div>
+        <div id="whisperPanel" hidden>
+          <input type="search" class="ready-search" id="whisperSearch" placeholder="Search whisper images&hellip; (pink, anime, cat, dark)" aria-label="Search whisper images" autocomplete="off" />
+          <div class="ready-status" id="whisperStatus" role="status" aria-live="polite" hidden></div>
+          <div class="whisper-grid" id="whisperGrid" role="group" aria-label="Whisper aesthetic images"></div>
+          <button type="button" class="show-more" id="whisperMore">Show more</button>
+          <p class="ready-credit">Whisper photos via <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></p>
+        </div>
+        <button type="button" class="show-more ready-hide-bottom" id="readyToggleBottom" aria-expanded="true" aria-controls="readyCollapse">&#9650; Hide images</button>
+      </div>
+      <p class="bg-hint" id="readyHint">Tap a background to use it &mdash; no upload needed. Search or show more.</p>
+      </div>
+
+      <div id="previewWrap">
+        <div class="preview" id="preview" tabindex="0" role="application" aria-label="Image preview. Drag to position the image, or use arrow keys.">
+          <img id="previewImg" alt="Your uploaded image with whisper text" draggable="false" />
+          <div class="overlay" id="overlay"><div class="txt" id="overlayText"><span class="layer-stroke" id="overlayStroke" aria-hidden="true"></span><span class="layer-fill" id="overlayFill"></span></div></div>
+        </div>
+        <div class="drag-hint-row">
+          <p class="drag-hint">Drag image to position</p>
+          <button type="button" id="resetPosBtn">Reset position</button>
+        </div>
+
+        <div class="options">
+          <div class="opt-row">
+            <label for="fontSize">Font size:</label>
+            <input type="range" id="fontSize" min="0.5" max="2.5" step="0.05" value="1" />
+          </div>
+          <div class="opt-row">
+            <label for="alignSelect">Align text:</label>
+            <select id="alignSelect">
+              <option value="center" selected>Center</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+              <option value="top-left">Top left</option>
+              <option value="top-right">Top right</option>
+              <option value="bottom-left">Bottom left</option>
+              <option value="bottom-right">Bottom right</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label for="fontSelect">Font:</label>
+            <select id="fontSelect">
+              <option value="upright" selected>Upright (default)</option>
+              <option value="tiktok">TikTok</option>
+              <option value="arial">Arial</option>
+              <option value="courier">Courier New</option>
+              <option value="impact">Impact</option>
+              <option value="times">Times New Roman</option>
+            </select>
+            <span class="new-note">new: TikTok font!</span>
+          </div>
+          <div class="opt-row">
+            <label for="sizeSelect">Size:</label>
+            <select id="sizeSelect">
+              <option value="original" selected>Original</option>
+              <option value="pinterest">Pinterest 1000&times;1500</option>
+              <option value="story">Story 1080&times;1920</option>
+              <option value="square">Square 1080&times;1080</option>
+              <option value="post">Post 1080&times;1350</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label for="zoomRange">Zoom:</label>
+            <input type="range" id="zoomRange" min="1" max="2.5" step="0.01" value="1" />
+            <span class="zoom-value" id="zoomValue">100%</span>
+          </div>
+          <div class="opt-row colors">
+            <label class="check-label" for="outlineCheck">
+              <input type="checkbox" id="outlineCheck" checked /> Outline:
+            </label>
+            <label class="color-label" for="textColor">
+              Text color: <input type="color" id="textColor" value="#ffffff" />
+            </label>
+            <label class="color-label" for="outlineColor">
+              Outline color: <input type="color" id="outlineColor" value="#000000" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="generateBtn" disabled>Generate whisper</button>
+    </div>
+
+    <p class="tool-note">not affiliated with <span class="u">whisper</span></p>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle">here is your whisper:</h2>
+            <p>make sure to save it!</p>
+          </div>
+          <button type="button" id="closeBtn" aria-label="Close">&#10005;</button>
+        </div>
+
+        <img id="resultImg" alt="Your generated whisper image" />
+
+
+        <div class="modal-actions">
+          <button type="button" id="downloadBtn">Download</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</main>
+<footer class="site-foot"><a href="/about">About</a> · <a href="/privacy">Privacy</a></footer>
+<script>window.WHISPER_ASSET_BASE="/assets/";</script>
+<script src="/assets/js/tool.js" defer></script>
+</body></html>
